@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react"
 import { Link, useParams } from "react-router"
 import { HugeiconsIcon } from "@hugeicons/react"
-import ArrowDown01Icon from "@hugeicons/core-free-icons/ArrowDown01Icon"
 import ArrowLeft01Icon from "@hugeicons/core-free-icons/ArrowLeft01Icon"
 import GithubIcon from "@hugeicons/core-free-icons/GithubIcon"
 import LinkSquare01Icon from "@hugeicons/core-free-icons/LinkSquare01Icon"
@@ -21,53 +20,10 @@ import {
 import { InputGroup, InputGroupInput } from "@/components/ui/input-group"
 import { projects, profile } from "@/data/portfolio"
 import { useLocale } from "@/lib/locale"
+import { DemoCredentials } from "@/components/demo-credentials"
 import "./projects.css"
 
-// Labels map to the role controls in the Spanish standalone demos.
-const demoAccounts: Record<
-  string,
-  { controls: string; roles: [string, string][] }
-> = {
-  "edu-mentor": {
-    controls: ".edu-modes button",
-    roles: [
-      ["Docente", "Teacher"],
-      ["Estudiante", "Student"],
-    ],
-  },
-  "barber-shop": {
-    controls: ".demo-strip nav button",
-    roles: [
-      ["Mi cuenta", "Customer"],
-      ["Barbero", "Barber"],
-      ["Encargado", "Manager"],
-      ["Administración", "Administration"],
-    ],
-  },
-  "force-gym": {
-    controls: "nav button[data-screen]",
-    roles: [
-      ["Recepción", "Front desk"],
-      ["Miembro", "Member"],
-      ["Entrenador", "Trainer"],
-      ["Administración", "Administration"],
-    ],
-  },
-}
-
-function InteractiveProject({
-  id,
-  src,
-  title,
-}: {
-  id: string
-  src: string
-  title: string
-}) {
-  const { t } = useLocale()
-  const accounts = demoAccounts[id]
-  const [ready, setReady] = useState(false)
-  const [unavailable, setUnavailable] = useState(false)
+function InteractiveProject({ src, title }: { src: string; title: string }) {
   const frame = useRef<HTMLIFrameElement>(null)
 
   useEffect(() => {
@@ -94,83 +50,15 @@ function InteractiveProject({
     return () => window.removeEventListener("message", onMessage)
   }, [])
 
-  function enterDemo(role: string) {
-    const viewer = frame.current
-    const buttons =
-      viewer?.contentDocument?.querySelectorAll<HTMLButtonElement>(
-        accounts.controls
-      )
-    const target = Array.from(buttons ?? []).find(
-      (button) => button.textContent?.trim() === role
-    )
-    setUnavailable(!target)
-    if (!viewer || !target) return
-    target.click()
-    viewer.focus({ preventScroll: true })
-    viewer.scrollIntoView({
-      block: "center",
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-        ? "instant"
-        : "smooth",
-    })
-  }
-
   return (
-    <>
-      {accounts && (
-        <section
-          className="demo-accounts"
-          aria-labelledby="demo-accounts-title"
-        >
-          <div>
-            <h2 id="demo-accounts-title">
-              {t("Cuentas demo", "Demo accounts")}
-            </h2>
-            <p>
-              {t(
-                "Elige un perfil para entrar sin contraseña. Los datos son ficticios y se reinician al recargar.",
-                "Choose a profile to enter without a password. The sample data resets on reload."
-              )}
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {accounts.roles.map(([role, english]) => (
-              <Button
-                key={role}
-                variant="secondary"
-                disabled={!ready}
-                onClick={() => enterDemo(role)}
-                aria-controls="project-preview"
-              >
-                {t(role, english)}
-                <HugeiconsIcon
-                  icon={ArrowDown01Icon}
-                  data-icon="inline-end"
-                  aria-hidden="true"
-                />
-              </Button>
-            ))}
-          </div>
-          {unavailable && (
-            <p role="alert">
-              {t(
-                "Usa el menú de la demo para cambiar de perfil.",
-                "Use the demo menu to switch profiles."
-              )}
-            </p>
-          )}
-        </section>
-      )}
-      <iframe
-        id="project-preview"
-        ref={frame}
-        className="project-interactive"
-        title={title}
-        src={src}
-        onLoad={() => setReady(true)}
-        allowFullScreen
-      />
-    </>
+    <iframe
+      ref={frame}
+      className="project-interactive"
+      title={title}
+      src={src}
+
+      allowFullScreen
+    />
   )
 }
 
@@ -247,10 +135,12 @@ export default function ProjectPage() {
           {t("Todos los proyectos", "All projects")}
         </Button>
       </div>
+      {project.interactiveUrl && (
+        <DemoCredentials key={project.id} project={project} />
+      )}
       {project.interactiveUrl ? (
         <InteractiveProject
           key={project.id}
-          id={project.id}
           title={t(
             `Vista interactiva de ${project.title.es}`,
             `Interactive preview of ${project.title.en}`

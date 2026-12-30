@@ -27,3 +27,6 @@ dist-ssr
 .taste-skill/
 tmp/
 .cloudflare/
+
+# Demo logins are supplied locally for the public build.
+/public/demo-credentials/
