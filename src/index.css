@@ -614,10 +614,16 @@ a {
   min-width: 0;
 }
 .project-card-link {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
   border-radius: 12px;
 }
 .project-card-info {
+  container-type: inline-size;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
   padding: 12px 1px 0;
 }
 .project-card-heading {
@@ -653,6 +659,7 @@ a {
   margin: 4px 0 8px;
 }
 .project-card-meta {
+  margin-top: auto;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -675,6 +682,18 @@ a {
   padding: 3px 8px;
   min-height: 26px;
   font-size: 12px;
+}
+@container (width < 310px) {
+  .project-card-stack .technology-badge[data-slot="badge"] {
+    padding-inline: 5px;
+    gap: 3px;
+  }
+}
+@container (width < 282px) {
+  .project-card-meta > span:last-child {
+    flex-basis: 100%;
+    text-align: end;
+  }
 }
 .project-card-stack img {
   width: 15px;
