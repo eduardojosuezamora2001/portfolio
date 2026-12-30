@@ -654,13 +654,31 @@ a {
 }
 .project-card-meta {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
   gap: 8px;
   color: var(--muted-foreground);
   font-size: 11px;
 }
 .project-card-meta > span:last-child {
+  margin-inline-start: auto;
   flex-shrink: 0;
+}
+.project-card-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.project-card-stack .technology-badge[data-slot="badge"] {
+  gap: 5px;
+  padding: 3px 8px;
+  min-height: 26px;
+  font-size: 12px;
+}
+.project-card-stack img {
+  width: 15px;
+  height: 15px;
 }
 .project-cover {
   position: relative;
@@ -754,6 +772,29 @@ a {
   min-height: 28px;
   height: auto;
   padding: 4px 9px;
+}
+.technology-badge[data-technology="React"] {
+  --brand: #00a9d6;
+}
+.technology-badge[data-technology="FastAPI"] {
+  --brand: #009688;
+}
+.technology-badge[data-technology="PostgreSQL"] {
+  --brand: #336791;
+}
+.technology-badge[data-technology="Hono"] {
+  --brand: #f65b00;
+}
+.technology-badge[data-technology="Supabase"] {
+  --brand: #20b47c;
+}
+:is(.project-card-stack, .project-detail-stack) .technology-badge[data-technology] {
+  background-color: color-mix(in srgb, var(--brand) 13%, var(--background));
+  color: color-mix(in srgb, var(--brand) 50%, #08121b);
+}
+.dark :is(.project-card-stack, .project-detail-stack) .technology-badge[data-technology] {
+  background-color: color-mix(in srgb, var(--brand) 20%, var(--background));
+  color: color-mix(in srgb, var(--brand) 35%, white);
 }
 .technology-badge img {
   display: block;

@@ -2,6 +2,7 @@ import { Link } from "react-router"
 import { HugeiconsIcon } from "@hugeicons/react"
 import ArrowUpRight01Icon from "@hugeicons/core-free-icons/ArrowUpRight01Icon"
 import type { Project } from "@/data/portfolio"
+import { TechnologyBadge } from "@/components/technology-badge"
 import { ProjectCover } from "@/components/project-cover"
 import { useLocale } from "@/lib/locale"
 import { cn } from "@/lib/utils"
@@ -25,7 +26,14 @@ export function ProjectCard({
           </div>
           <p>{localize(project.summary)}</p>
           <div className="project-card-meta">
-            <span>{project.stack.slice(0, 2).join(" · ")}</span>
+            <span
+              className="project-card-stack"
+              aria-label={t("Tecnologías utilizadas", "Technologies used")}
+            >
+              {project.stack.map((technology) => (
+                <TechnologyBadge key={technology} technology={technology} />
+              ))}
+            </span>
             <span>{project.demo ? t("Demo", "Demo") : project.year}</span>
           </div>
         </div>

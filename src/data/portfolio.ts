@@ -13,7 +13,7 @@ export type Project = {
   description: Localized
   features: { title: Localized; detail: Localized }[]
   category: "frontend" | "fullstack" | "tools"
-  stack: string[]
+  stack: [frontend: string, backend: string, database: string]
   year: string
   featured: boolean
   demo: boolean
@@ -72,15 +72,7 @@ export const projects: Project[] = [
       },
     ],
     category: "fullstack",
-    stack: [
-      "React",
-      "TypeScript",
-      "Python",
-      "FastAPI",
-      "PostgreSQL",
-      "Supabase",
-      "Tailwind CSS",
-    ],
+    stack: ["React", "FastAPI", "PostgreSQL"],
     year: "2026",
     featured: true,
     demo: false,
@@ -144,15 +136,7 @@ export const projects: Project[] = [
       },
     ],
     category: "fullstack",
-    stack: [
-      "React",
-      "TypeScript",
-      "PostgreSQL",
-      "Supabase",
-      "Hono",
-      "Tailwind CSS",
-      "Cloudflare Workers",
-    ],
+    stack: ["React", "Hono", "Supabase"],
     year: "2026",
     featured: true,
     demo: false,
@@ -220,15 +204,7 @@ export const projects: Project[] = [
       },
     ],
     category: "fullstack",
-    stack: [
-      "React",
-      "TypeScript",
-      "Supabase",
-      "PostgreSQL",
-      "Hono",
-      "Tailwind CSS",
-      "Cloudflare Workers",
-    ],
+    stack: ["React", "Hono", "Supabase"],
     year: "2026",
     featured: true,
     demo: false,

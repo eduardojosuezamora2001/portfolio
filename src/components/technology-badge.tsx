@@ -3,6 +3,7 @@ import { HugeiconsIcon } from "@hugeicons/react"
 import ArrowUpRight01Icon from "@hugeicons/core-free-icons/ArrowUpRight01Icon"
 import { Badge } from "@/components/ui/badge"
 import { useLocale } from "@/lib/locale"
+import fastapiIcon from "@/assets/icons/fastapi.svg"
 import reactIcon from "@/assets/icons/react.svg"
 import nextjsIcon from "@/assets/icons/nextjs.svg"
 import htmlIcon from "@/assets/icons/html.svg"
@@ -23,6 +24,7 @@ import cloudflareworkersIcon from "@/assets/icons/cloudflareworkers.svg"
 
 const logos: Record<string, string> = {
   React: reactIcon,
+  FastAPI: fastapiIcon,
   "Next.js": nextjsIcon,
   HTML: htmlIcon,
   CSS: cssIcon,
@@ -58,6 +60,7 @@ export function TechnologyBadge({
     <Badge
       variant="secondary"
       className="technology-badge"
+      data-technology={technology}
       render={
         linked ? (
           <Link
