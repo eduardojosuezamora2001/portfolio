@@ -41,6 +41,29 @@
 .project-detail-stack {
   margin: 20px 0 28px;
 }
+.demo-accounts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+  margin: 0 0 20px;
+}
+.demo-accounts h2 {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.demo-accounts p {
+  margin-top: 4px;
+  color: var(--muted-foreground);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.demo-accounts button {
+  min-height: 38px;
+  cursor: pointer;
+}
 .project-interactive {
   display: block;
   border-radius: 14px;
