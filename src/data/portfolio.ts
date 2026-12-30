@@ -11,6 +11,7 @@ export type Project = {
   title: Localized
   summary: Localized
   description: Localized
+  features: { title: Localized; detail: Localized }[]
   category: "frontend" | "fullstack" | "tools"
   stack: string[]
   year: string
@@ -37,9 +38,39 @@ export const projects: Project[] = [
       en: "Virtual classrooms with attendance, assessments and progress tracking.",
     },
     description: {
-      es: "EduMentor AI reúne el trabajo de docentes y estudiantes en una misma aula. El docente puede pasar lista, revisar preguntas sugeridas por IA y consultar las notas del grupo. En la demo, cambia a Estudiante para responder el cuestionario de Ciencias y vuelve a Docente para ver el resultado en Calificaciones.",
-      en: "EduMentor AI brings teachers and students into the same classroom. Teachers can take attendance, review AI suggestions and track grades. In the Spanish-language demo, switch to Estudiante to take the science quiz, then return to Docente and open Calificaciones to see the result.",
+      es: "EduMentor AI permite a los centros educativos gestionar la matrícula y el trabajo en el aula. Cada estudiante tiene un expediente que reúne su historial académico.",
+      en: "EduMentor AI helps schools manage enrollment and classroom activities. Each student has a record that brings together their academic history.",
     },
+    features: [
+      {
+        title: { es: "Gestión académica", en: "School administration" },
+        detail: {
+          es: "Las instituciones organizan materias, grupos y períodos, asignan docentes y tramitan traslados entre secciones.",
+          en: "Schools organize subjects, groups and terms, assign teachers and manage transfers between sections.",
+        },
+      },
+      {
+        title: { es: "Evaluaciones con IA", en: "AI-assisted assessments" },
+        detail: {
+          es: "La IA propone preguntas a partir del planeamiento de clase. El docente revisa las respuestas y las fuentes citadas antes de aprobar cada pregunta.",
+          en: "AI drafts questions from lesson plans. Teachers review the answers and cited sources before approving each question.",
+        },
+      },
+      {
+        title: { es: "Aula virtual", en: "Virtual classroom" },
+        detail: {
+          es: "Los docentes publican tareas y cuestionarios. Los estudiantes entregan sus respuestas y consultan las notas y los comentarios del docente.",
+          en: "Teachers publish assignments and quizzes. Students submit their answers and view grades and teacher feedback.",
+        },
+      },
+      {
+        title: { es: "Seguimiento del grupo", en: "Class progress" },
+        detail: {
+          es: "El docente pasa lista, supervisa exámenes en curso y consulta la distribución de notas para detectar dónde necesita apoyo el grupo.",
+          en: "Teachers take attendance, monitor exams in progress and review grade distributions to see where the class needs support.",
+        },
+      },
+    ],
     category: "fullstack",
     stack: [
       "React",
@@ -79,9 +110,39 @@ export const projects: Project[] = [
       en: "Bookings, staff schedules and loyalty rewards for a multi-location barbershop.",
     },
     description: {
-      es: "HOME permite elegir sede, combinar servicios y solicitar una cita con un barbero. En el mostrador, el equipo puede consultar el historial del cliente, registrar el cobro y emitir un comprobante. El cliente ve sus próximas citas, sus visitas y los cupones que ha ganado.",
-      en: "HOME lets customers choose a branch, combine services and request a time with a barber. The front desk can look up customer history, record a payment and issue a receipt. Customers can see upcoming appointments, past visits and earned coupons.",
+      es: "HOME Barbería coordina las citas de varias sedes y ayuda a cada equipo a dar seguimiento a sus clientes entre visitas.",
+      en: "HOME Barbershop manages appointments across locations and helps each team follow up with customers between visits.",
     },
+    features: [
+      {
+        title: { es: "Reservas por WhatsApp", en: "WhatsApp bookings" },
+        detail: {
+          es: "El cliente elige sede, barbero y varios servicios para una misma cita. La agenda suma la duración de los servicios y muestra los horarios disponibles.",
+          en: "Customers choose a location and a barber, then combine services in one appointment. The calendar adds up service times to show available slots.",
+        },
+      },
+      {
+        title: { es: "Agenda y cobros", en: "Scheduling and payments" },
+        detail: {
+          es: "El equipo confirma las solicitudes, registra las visitas y emite un comprobante de pago con los servicios realizados.",
+          en: "Staff confirm requests, record visits and issue receipts listing the services provided.",
+        },
+      },
+      {
+        title: { es: "Seguimiento de clientes", en: "Customer follow-up" },
+        detail: {
+          es: "Cada sede reúne consultas, visitas y tareas en el CRM, incluso para personas sin cuenta. El personal revisa los mensajes de campaña antes de enviarlos por WhatsApp.",
+          en: "Each location tracks inquiries, visits and tasks in the CRM, including for customers without accounts. Staff review campaign messages before sending them via WhatsApp.",
+        },
+      },
+      {
+        title: { es: "Fidelización", en: "Loyalty program" },
+        detail: {
+          es: "Los clientes registrados consultan sus próximas citas, el historial de visitas, los puntos acumulados y los cupones disponibles.",
+          en: "Registered customers can see upcoming appointments, past visits, points and available coupons.",
+        },
+      },
+    ],
     category: "fullstack",
     stack: [
       "React",
@@ -122,9 +183,42 @@ export const projects: Project[] = [
       en: "Gym check-ins, memberships and payments.",
     },
     description: {
-      es: "Force Gym reúne en un solo lugar el trabajo de recepción y el seguimiento de los entrenamientos. El personal verifica el acceso por código, consulta pagos y renueva planes individuales, de pareja o grupales. Cada entrenador puede asignar rutinas a sus miembros.",
-      en: "Force Gym brings front desk operations and training together. Staff can check members in by code, review payments and renew individual, couple or group plans. Trainers can assign workouts to their members.",
+      es: "Force Gym conecta la recepción del gimnasio con el seguimiento de cada miembro, desde la inscripción y el control de entrada hasta las rutinas de entrenamiento.",
+      en: "Force Gym connects front desk operations with each member’s training, from enrollment and check-in to workout routines.",
     },
+    features: [
+      {
+        title: { es: "Control de entrada", en: "Check-in" },
+        detail: {
+          es: "Cada miembro usa un código de seis dígitos. El sistema verifica la vigencia de la membresía y bloquea el acceso si está vencida o congelada.",
+          en: "Members enter a six-digit code. The system checks their membership and denies access if it has expired or is frozen.",
+        },
+      },
+      {
+        title: { es: "Membresías y pagos", en: "Memberships and payments" },
+        detail: {
+          es: "Recepción confirma pagos y renueva planes individuales, de pareja o grupales. Si hay membresías vigentes, el nuevo plan empieza para todos cuando vence la última.",
+          en: "Staff confirm payments and renew individual, couple or group plans. Everyone on a shared plan starts together when the last active membership expires.",
+        },
+      },
+      {
+        title: { es: "Congelamientos", en: "Membership freezes" },
+        detail: {
+          es: "El personal puede pausar y reactivar una membresía. Los días de pausa se suman a la fecha de vencimiento de todos los integrantes del plan.",
+          en: "Staff can freeze and reactivate a membership. The expiration date moves forward by the number of days frozen for everyone on the plan.",
+        },
+      },
+      {
+        title: {
+          es: "Rutinas y seguimiento",
+          en: "Training and member records",
+        },
+        detail: {
+          es: "Los entrenadores asignan ejercicios con series y repeticiones. En la ficha de cada miembro, recepción consulta pagos, entradas y notas de seguimiento.",
+          en: "Trainers assign exercises with sets and repetitions. Front desk staff can review payments, check-ins and follow-up notes on each member’s profile.",
+        },
+      },
+    ],
     category: "fullstack",
     stack: [
       "React",
@@ -163,8 +257,8 @@ export const profile = {
     en: "Full-stack developer",
   } satisfies Localized,
   bio: {
-    es: "Desarrollo aplicaciones web desde la interfaz hasta la base de datos. En Force Gym conecté el control de acceso de un gimnasio con los pagos y las membresías.",
-    en: "I build web applications from the interface to the database. In Force Gym, I connected gym check-ins with payments and memberships.",
+    es: "Soy desarrollador web full stack. Trabajo con React y TypeScript para crear interfaces que se adaptan a distintas pantallas. También desarrollo APIs con NestJS y Python y diseño bases de datos relacionales.",
+    en: "I’m a full-stack web developer. I use React and TypeScript to build interfaces that adapt to different screen sizes. I also develop APIs with NestJS and Python and design relational databases.",
   } satisfies Localized,
   location: "",
   email: "eduardojzv@gmail.com",

@@ -284,6 +284,16 @@ export default function ProjectPage() {
             {t("Acerca del proyecto", "About this project")}
           </h2>
           <p>{localize(project.description)}</p>
+          <ul
+            className="project-features"
+            aria-label={t("Funciones principales", "Key features")}
+          >
+            {project.features.map(({ title, detail }) => (
+              <li key={title.en}>
+                <strong>{localize(title)}.</strong> {localize(detail)}
+              </li>
+            ))}
+          </ul>
           <div
             className="project-detail-stack"
             aria-label={t("Tecnologías utilizadas", "Technologies used")}

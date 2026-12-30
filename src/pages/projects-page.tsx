@@ -89,6 +89,12 @@ export default function ProjectsPage() {
         project.summary.en,
         project.description.es,
         project.description.en,
+        ...project.features.flatMap(({ title, detail }) => [
+          title.es,
+          title.en,
+          detail.es,
+          detail.en,
+        ]),
         project.category,
         ...project.stack,
       ].join(" ")

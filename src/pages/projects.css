@@ -23,7 +23,22 @@
   font-size: 16px;
   max-width: 44ch;
 }
-.project-feature .project-detail-stack {
+.project-feature .project-features {
+  display: grid;
+  gap: 10px;
+  list-style: disc;
+  padding-inline-start: 1.25em;
+  margin-top: 16px;
+  font-size: 15px;
+  line-height: 1.65;
+}
+.project-features li {
+  padding-inline-start: 4px;
+}
+.project-features strong {
+  font-weight: 600;
+}
+.project-detail-stack {
   margin: 20px 0 28px;
 }
 .project-interactive {
@@ -433,6 +448,7 @@ body:has(.project-interactive.is-expanded) {
     padding: 18px;
     border-radius: 10px;
   }
+  .project-features,
   .project-detail-description p,
   .project-detail-story p {
     font-size: 14px;

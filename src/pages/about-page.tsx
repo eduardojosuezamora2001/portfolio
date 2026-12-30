@@ -27,8 +27,8 @@ export default function AboutPage() {
           <p>{localize(profile.bio)}</p>
           <p>
             {t(
-              "En recepción, una de las tareas más frecuentes es verificar si una persona puede entrar. En Force Gym, un código de seis dígitos permite consultar el estado de su membresía y revisar sus últimos pagos.",
-              "At the front desk, staff often need to check whether a member can enter. In Force Gym, a six-digit code brings up the member’s status and payment history."
+              "Me gusta entender cómo trabaja la gente antes de diseñar una pantalla. Disfruto simplificando formularios y probando distintas formas de organizar la información para que sea fácil encontrar un dato entre cientos de registros.",
+              "I like to understand how people work before I design a screen. I enjoy simplifying forms and trying different ways to organize information so people can easily find what they need among hundreds of records."
             )}
           </p>
           <Button
