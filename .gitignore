@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local design checks and browser artifacts
+.taste-skill/
+tmp/
+.cloudflare/

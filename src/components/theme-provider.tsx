@@ -84,9 +84,13 @@ export function ThemeProvider({
   ...props
 }: ThemeProviderProps) {
   const [theme, setThemeState] = React.useState<Theme>(() => {
-    const storedTheme = localStorage.getItem(storageKey)
-    if (isTheme(storedTheme)) {
-      return storedTheme
+    try {
+      const storedTheme = window.localStorage.getItem(storageKey)
+      if (isTheme(storedTheme)) {
+        return storedTheme
+      }
+    } catch {
+      // Use the default when storage is blocked by the browser.
     }
 
     return defaultTheme
@@ -94,8 +98,12 @@ export function ThemeProvider({
 
   const setTheme = React.useCallback(
     (nextTheme: Theme) => {
-      localStorage.setItem(storageKey, nextTheme)
       setThemeState(nextTheme)
+      try {
+        window.localStorage.setItem(storageKey, nextTheme)
+      } catch {
+        // Keep theme controls working even when preferences cannot be saved.
+      }
     },
     [storageKey]
   )
@@ -111,6 +119,13 @@ export function ThemeProvider({
 
       root.classList.remove("light", "dark")
       root.classList.add(resolvedTheme)
+      root.style.colorScheme = resolvedTheme
+      document
+        .querySelector('meta[name="theme-color"]')
+        ?.setAttribute(
+          "content",
+          resolvedTheme === "dark" ? "#0a0a0a" : "#ffffff"
+        )
 
       if (restoreTransitions) {
         restoreTransitions()
@@ -140,7 +155,12 @@ export function ThemeProvider({
 
   React.useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.repeat) {
+      if (
+        event.key.toLowerCase() !== "d" ||
+        event.repeat ||
+        event.defaultPrevented ||
+        event.isComposing
+      ) {
         return
       }
 
@@ -152,23 +172,14 @@ export function ThemeProvider({
         return
       }
 
-      if (event.key.toLowerCase() !== "d") {
+      if (
+        document.querySelector('[role="menu"], [role="dialog"], dialog[open]')
+      ) {
         return
       }
 
-      setThemeState((currentTheme) => {
-        const nextTheme =
-          currentTheme === "dark"
-            ? "light"
-            : currentTheme === "light"
-              ? "dark"
-              : getSystemTheme() === "dark"
-                ? "light"
-                : "dark"
-
-        localStorage.setItem(storageKey, nextTheme)
-        return nextTheme
-      })
+      const resolvedTheme = theme === "system" ? getSystemTheme() : theme
+      setTheme(resolvedTheme === "dark" ? "light" : "dark")
     }
 
     window.addEventListener("keydown", handleKeyDown)
@@ -176,15 +187,19 @@ export function ThemeProvider({
     return () => {
       window.removeEventListener("keydown", handleKeyDown)
     }
-  }, [storageKey])
+  }, [theme, setTheme])
 
   React.useEffect(() => {
     const handleStorageChange = (event: StorageEvent) => {
-      if (event.storageArea !== localStorage) {
+      if (event.key !== storageKey && event.key !== null) {
         return
       }
 
-      if (event.key !== storageKey) {
+      try {
+        if (event.storageArea !== window.localStorage) {
+          return
+        }
+      } catch {
         return
       }
 

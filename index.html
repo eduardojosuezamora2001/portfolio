@@ -1,13 +1,33 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>vite-app</title>
+    <meta
+      name="description"
+      content="Eduardo Josue Zamora Valverde, desarrollador full stack. Proyectos, tecnologías y contacto."
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Eduardo Josue Zamora Valverde · DevTube</title>
+    <script>
+      try {
+        const theme = localStorage.getItem("theme")
+        const dark =
+          theme === "dark" ||
+          (theme !== "light" &&
+            matchMedia("(prefers-color-scheme: dark)").matches)
+        document.documentElement.classList.add(dark ? "dark" : "light")
+        document.documentElement.style.colorScheme = dark ? "dark" : "light"
+      } catch {}
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript
+      >Activa JavaScript para explorar el portfolio. / Enable JavaScript to
+      explore the portfolio.</noscript
+    >
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
