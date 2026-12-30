@@ -66,8 +66,9 @@ export function DemoCredentials({ project }: { project: Project }) {
   const [failed, setFailed] = useState(false)
   const gym = project.id === "force-gym"
   const barber = project.id === "barber-shop"
-  const login =
-    project.liveUrl && new URL(gym ? "/login" : "/", project.liveUrl).href
+  const login = project.liveUrl
+    ? new URL(gym ? "/login" : "/", project.liveUrl).href
+    : project.interactiveUrl
 
   useEffect(() => {
     const controller = new AbortController()
@@ -115,8 +116,8 @@ export function DemoCredentials({ project }: { project: Project }) {
                     "Open the barbershop and choose “Iniciar sesión” to try a customer scenario."
                   )
                 : t(
-                    "Cuentas del entorno de desarrollo. La vista interactiva de abajo funciona por separado, sin iniciar sesión.",
-                    "Development accounts. The interactive preview below runs separately and needs no sign-in."
+                    "Cuentas del entorno de desarrollo. La vista interactiva funciona por separado, sin iniciar sesión.",
+                    "Development accounts. The interactive preview runs separately and needs no sign-in."
                   )}
           </p>
         </div>
@@ -130,7 +131,9 @@ export function DemoCredentials({ project }: { project: Project }) {
           >
             {gym
               ? t("Iniciar sesión", "Sign in")
-              : t("Abrir barbería", "Open barbershop")}
+              : barber
+                ? t("Abrir barbería", "Open barbershop")
+                : t("Abrir demo", "Open demo")}
             <HugeiconsIcon
               icon={LinkSquare01Icon}
               data-icon="inline-end"

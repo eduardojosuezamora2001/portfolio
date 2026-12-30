@@ -3,7 +3,7 @@ import { Link, useParams } from "react-router"
 import { HugeiconsIcon } from "@hugeicons/react"
 import ArrowLeft01Icon from "@hugeicons/core-free-icons/ArrowLeft01Icon"
 import GithubIcon from "@hugeicons/core-free-icons/GithubIcon"
-import LinkSquare01Icon from "@hugeicons/core-free-icons/LinkSquare01Icon"
+import { Tabs } from "@base-ui/react/tabs"
 import Share08Icon from "@hugeicons/core-free-icons/Share08Icon"
 import { ProjectGallery } from "@/components/project-gallery"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
@@ -135,9 +135,6 @@ export default function ProjectPage() {
           {t("Todos los proyectos", "All projects")}
         </Button>
       </div>
-      {project.interactiveUrl && (
-        <DemoCredentials key={project.id} project={project} />
-      )}
       {project.interactiveUrl ? (
         <InteractiveProject
           key={project.id}
@@ -186,26 +183,6 @@ export default function ProjectPage() {
             </div>
           </Link>
           <div className="project-detail-actions">
-            {project.liveUrl ? (
-              <Button
-                render={
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  />
-                }
-                nativeButton={false}
-                size="lg"
-              >
-                <HugeiconsIcon
-                  icon={LinkSquare01Icon}
-                  data-icon="inline-start"
-                  aria-hidden="true"
-                />
-                {t("Abrir aplicación", "Open app")}
-              </Button>
-            ) : null}
             {project.repoUrl ? (
               <Button
                 variant="secondary"
@@ -269,52 +246,66 @@ export default function ProjectPage() {
           </div>
         ) : null}
 
-        <section
-          className="project-detail-description"
-          aria-labelledby="project-description-title"
-        >
-          <h2 id="project-description-title">
-            {t("Acerca del proyecto", "About this project")}
-          </h2>
-          <p>{localize(project.description)}</p>
-          <ul
-            className="project-features"
-            aria-label={t("Funciones principales", "Key features")}
+        <Tabs.Root key={project.id} defaultValue="info">
+          <Tabs.List
+            className="project-detail-tabs"
+            aria-label={t("Detalles del proyecto", "Project details")}
           >
-            {project.features.map(({ title, detail }) => (
-              <li key={title.en}>
-                <strong>{localize(title)}.</strong> {localize(detail)}
-              </li>
-            ))}
-          </ul>
-          <div
-            className="project-detail-stack"
-            aria-label={t("Tecnologías utilizadas", "Technologies used")}
-          >
-            {project.stack.map((technology) => (
-              <TechnologyBadge
-                key={technology}
-                technology={technology}
-                linked
-              />
-            ))}
-          </div>
-        </section>
+            <Tabs.Tab value="info">{t("Información", "Information")}</Tabs.Tab>
+            <Tabs.Tab value="access">{t("Ver página", "View site")}</Tabs.Tab>
+          </Tabs.List>
+          <Tabs.Panel value="info">
+            <section
+              className="project-detail-description"
+              aria-labelledby="project-description-title"
+            >
+              <h2 id="project-description-title">
+                {t("Acerca del proyecto", "About this project")}
+              </h2>
+              <p>{localize(project.description)}</p>
+              <ul
+                className="project-features"
+                aria-label={t("Funciones principales", "Key features")}
+              >
+                {project.features.map(({ title, detail }) => (
+                  <li key={title.en}>
+                    <strong>{localize(title)}.</strong> {localize(detail)}
+                  </li>
+                ))}
+              </ul>
+              <div
+                className="project-detail-stack"
+                aria-label={t("Tecnologías utilizadas", "Technologies used")}
+              >
+                {project.stack.map((technology) => (
+                  <TechnologyBadge
+                    key={technology}
+                    technology={technology}
+                    linked
+                  />
+                ))}
+              </div>
+            </section>
 
-        <div className="project-detail-story">
-          <section>
-            <h2>{t("El desafío", "The challenge")}</h2>
-            <p>{localize(project.challenge)}</p>
-          </section>
-          <section>
-            <h2>{t("La solución", "The solution")}</h2>
-            <p>{localize(project.solution)}</p>
-          </section>
-          <section>
-            <h2>{t("Lo que aprendí", "What I learned")}</h2>
-            <p>{localize(project.learnings)}</p>
-          </section>
-        </div>
+            <div className="project-detail-story">
+              <section>
+                <h2>{t("El desafío", "The challenge")}</h2>
+                <p>{localize(project.challenge)}</p>
+              </section>
+              <section>
+                <h2>{t("La solución", "The solution")}</h2>
+                <p>{localize(project.solution)}</p>
+              </section>
+              <section>
+                <h2>{t("Lo que aprendí", "What I learned")}</h2>
+                <p>{localize(project.learnings)}</p>
+              </section>
+            </div>
+          </Tabs.Panel>
+          <Tabs.Panel value="access">
+            <DemoCredentials project={project} />
+          </Tabs.Panel>
+        </Tabs.Root>
       </article>
     </div>
   )

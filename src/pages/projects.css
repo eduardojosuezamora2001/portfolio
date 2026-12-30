@@ -41,6 +41,28 @@
 .project-detail-stack {
   margin: 20px 0 28px;
 }
+.project-detail-tabs {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+.project-detail-tabs button {
+  padding: 10px 2px;
+  margin-bottom: -1px;
+  border-bottom: 2px solid transparent;
+  color: var(--muted-foreground);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.project-detail-tabs button:hover,
+.project-detail-tabs button[data-active] {
+  color: var(--foreground);
+}
+.project-detail-tabs button[data-active] {
+  border-bottom-color: currentColor;
+}
 .demo-credentials {
   margin-bottom: 24px;
   min-width: 0;
