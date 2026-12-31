@@ -31,6 +31,67 @@ export type Project = {
 // Keep IDs stable because shared links use /project/:id.
 export const projects: Project[] = [
   {
+    id: "tico-app",
+    title: { es: "TicoApp", en: "TicoApp" },
+    summary: {
+      es: "Directorio de comercios de Costa Rica con pedidos, citas y chat directo con cada local.",
+      en: "A Costa Rican business directory with pickup orders, appointments and direct messaging.",
+    },
+    description: {
+      es: "En TicoApp, una persona puede buscar un producto por su nombre y descubrir qué negocios de la zona lo ofrecen. Al entrar en un local, encuentra su catálogo, los horarios y las formas de contactar al equipo. Cada comercio gestiona su propia oferta y atiende los pedidos desde su panel.",
+      en: "TicoApp lets people search for a product by name and find nearby businesses that carry it. Each storefront has its own catalog, hours and contact options. Merchants manage their offerings and handle orders from their dashboard.",
+    },
+    features: [
+      {
+        title: { es: "Búsqueda local", en: "Local search" },
+        detail: {
+          es: "El directorio combina provincia, categoría, etiquetas y texto del catálogo. Al buscar «croissant» aparecen los locales que lo ofrecen, aunque la palabra no figure en su nombre.",
+          en: "The directory combines province, category, tags and catalog text. Searching for “croissant” surfaces shops that sell it even when the word is missing from their name.",
+        },
+      },
+      {
+        title: { es: "Pedidos y citas", en: "Orders and appointments" },
+        detail: {
+          es: "El cliente arma un pedido para retirar o solicita una cita. El comercio confirma la solicitud, actualiza el estado y verifica un código de cuatro dígitos al entregar el pedido.",
+          en: "Customers place a pickup order or request an appointment. Merchants confirm requests, update progress and verify a four-digit code at pickup.",
+        },
+      },
+      {
+        title: { es: "Mensajes y asistencia", en: "Messaging and assistance" },
+        detail: {
+          es: "El cliente conversa directamente con el negocio o prepara una consulta por WhatsApp. El asistente busca en los catálogos publicados y permite pasar una duda al equipo de soporte.",
+          en: "Customers can message a shop directly or draft a WhatsApp inquiry. The assistant searches published catalogs and lets customers pass questions to support staff.",
+        },
+      },
+      {
+        title: { es: "Gestión del comercio", en: "Business management" },
+        detail: {
+          es: "El propietario edita la ficha, administra productos y servicios, asigna permisos al equipo y consulta el historial de ventas y las proyecciones de demanda.",
+          en: "Owners edit their listing, manage products and services, assign team permissions and review sales history and demand forecasts.",
+        },
+      },
+    ],
+    category: "fullstack",
+    stack: ["React", "Hono", "Supabase"],
+    year: "2026",
+    featured: true,
+    demo: false,
+    image: "/projects/tico-app/cover.webp",
+    interactiveUrl: "/projects/tico-app/index.html",
+    challenge: {
+      es: "Cuando alguien busca un café frío en San José, el nombre de la cafetería puede dar pocas pistas. ¿Cómo encontrar el local adecuado y dejar que su equipo decida qué productos, precios y servicios publicar?",
+      en: "A café’s name rarely tells you whether it serves cold brew. How can someone find the right café in San José while each business decides which products, prices and services to publish?",
+    },
+    solution: {
+      es: "La búsqueda consulta las categorías del directorio y las etiquetas de los artículos disponibles. Devuelve comercios y señala qué coincidió en cada uno. Al abrir una ficha, el carrito, la conversación y el pedido quedan vinculados a ese local.",
+      en: "Search checks directory categories and tags on available items. It returns businesses and highlights the match in each one. Once a visitor opens a storefront, the cart, conversation and order belong to that shop.",
+    },
+    learnings: {
+      es: "Una pulpería y una barbería necesitan pasos distintos para confirmar una solicitud. Separar el catálogo de los horarios permite reservar una cita sin obligar a todos los negocios a manejar una agenda.",
+      en: "A grocery shop and a barbershop confirm requests differently. Keeping the catalog separate from scheduling lets customers book appointments while other stores handle pickup orders without maintaining a calendar.",
+    },
+  },
+  {
     id: "edu-mentor",
     title: { es: "EduMentor AI", en: "EduMentor AI" },
     summary: {

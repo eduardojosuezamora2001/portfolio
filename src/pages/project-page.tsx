@@ -1,3 +1,4 @@
+import LinkSquare01Icon from "@hugeicons/core-free-icons/LinkSquare01Icon"
 import { useEffect, useRef, useState } from "react"
 import { Link, useParams } from "react-router"
 import { HugeiconsIcon } from "@hugeicons/react"
@@ -303,7 +304,60 @@ export default function ProjectPage() {
             </div>
           </Tabs.Panel>
           <Tabs.Panel value="access">
-            <DemoCredentials project={project} />
+            {project.id === "tico-app" ? (
+              <section
+                className="project-detail-description"
+                aria-labelledby="tico-access"
+              >
+                <h2 id="tico-access">{t("Probar TicoApp", "Try TicoApp")}</h2>
+                <p>
+                  {t(
+                    "Entrá sin cuenta. La demo usa comercios y ventas ficticias y se reinicia al recargar la página.",
+                    "No account required. The Spanish demo uses fictional stores and sales. Reload to reset it."
+                  )}
+                </p>
+                <ol className="mt-4 list-decimal space-y-2 pl-5 text-sm leading-relaxed">
+                  <li>
+                    {t(
+                      "Cliente: abrí Café Niebla, agregá un producto y enviá el pedido para retirar.",
+                      "Customer: open Café Niebla, add an item and send a pickup order."
+                    )}
+                  </li>
+                  <li>
+                    {t(
+                      "Comerciante: en Mi negocio, aceptá el pedido y marcalo como listo. Consultá el código en Mis pedidos y volvé al negocio para verificarlo.",
+                      "Merchant: in Mi negocio, accept the order and mark it ready. Find the pickup code in Mis pedidos and return to the shop to verify it."
+                    )}
+                  </li>
+                  <li>
+                    {t(
+                      "Soporte: enviá una consulta desde Mensajes y respondela en Administración, en la barra inferior.",
+                      "Support: send a question from Mensajes and reply from Administración in the bottom bar."
+                    )}
+                  </li>
+                </ol>
+                <Button
+                  className="mt-5"
+                  nativeButton={false}
+                  render={
+                    <a
+                      href={project.interactiveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    />
+                  }
+                >
+                  {t("Abrir demo de TicoApp", "Open TicoApp demo")}
+                  <HugeiconsIcon
+                    icon={LinkSquare01Icon}
+                    data-icon="inline-end"
+                    aria-hidden="true"
+                  />
+                </Button>
+              </section>
+            ) : (
+              <DemoCredentials project={project} />
+            )}
           </Tabs.Panel>
         </Tabs.Root>
       </article>
