@@ -309,7 +309,30 @@ export default function ProjectPage() {
                 className="project-detail-description"
                 aria-labelledby="tico-access"
               >
-                <h2 id="tico-access">{t("Probar TicoApp", "Try TicoApp")}</h2>
+                <h2 id="tico-access">
+                  {t("TicoApp en línea", "TicoApp online")}
+                </h2>
+                <Button
+                  className="mt-4"
+                  nativeButton={false}
+                  render={
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    />
+                  }
+                >
+                  {t("Abrir aplicación", "Open app")}
+                  <HugeiconsIcon
+                    icon={LinkSquare01Icon}
+                    data-icon="inline-end"
+                    aria-hidden="true"
+                  />
+                </Button>
+                <h3 className="mt-6 font-semibold">
+                  {t("Demo interactiva", "Interactive demo")}
+                </h3>
                 <p>
                   {t(
                     "Entrá sin cuenta. La demo usa comercios y ventas ficticias y se reinicia al recargar la página.",
@@ -337,6 +360,7 @@ export default function ProjectPage() {
                   </li>
                 </ol>
                 <Button
+                  variant="secondary"
                   className="mt-5"
                   nativeButton={false}
                   render={

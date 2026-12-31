@@ -78,6 +78,7 @@ export const projects: Project[] = [
     demo: false,
     image: "/projects/tico-app/cover.webp",
     interactiveUrl: "/projects/tico-app/index.html",
+    liveUrl: "https://tico-app.eduardojzv.workers.dev/",
     challenge: {
       es: "Cuando alguien busca un café frío en San José, el nombre de la cafetería puede dar pocas pistas. ¿Cómo encontrar el local adecuado y dejar que su equipo decida qué productos, precios y servicios publicar?",
       en: "A café’s name rarely tells you whether it serves cold brew. How can someone find the right café in San José while each business decides which products, prices and services to publish?",
